@@ -38,13 +38,20 @@ export function useScrollState(sectionIds: string[]) {
     const update = () => {
       frame = 0
       const y = window.scrollY
-      let current = 'home'
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      let current = sectionIds[0] ?? 'home'
       sectionIds.forEach((id) => {
         const sec = document.getElementById(id)
         if (sec && y >= sec.offsetTop - 120) current = id
       })
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setState({ progress: max > 0 ? y / max : 0, active: current, scrollY: y })
+      // At the very bottom the last section may be too short to reach the threshold.
+      if (max > 0 && y >= max - 2) current = sectionIds[sectionIds.length - 1] ?? current
+      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
+      setState((prev) =>
+        prev.progress === progress && prev.active === current && prev.scrollY === y
+          ? prev
+          : { progress, active: current, scrollY: y },
+      )
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)

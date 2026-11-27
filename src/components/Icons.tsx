@@ -18,6 +18,7 @@ export const BriefcaseIcon = stroke(<><rect x="3" y="7" width="18" height="13" r
 export const ArrowRightIcon = stroke(<path d="M5 12h14M13 5l7 7-7 7" />, 2.5)
 export const CircleChevronIcon = stroke(<><circle cx="12" cy="12" r="10" /><path d="m10 8 4 4-4 4" /></>)
 export const MenuIcon = stroke(<path d="M3 6h18M3 12h18M3 18h18" />)
+export const CloseIcon = stroke(<path d="M6 6l12 12M18 6 6 18" />)
 export const StarBadgeIcon = stroke(<><path d="M12 15l-3.5 2 1-4L6.5 10.5l4-.3L12 6.5l1.5 3.7 4 .3-3 2.5 1 4z" /><circle cx="12" cy="12" r="10" /></>)
 export const ShieldCheckIcon = stroke(<><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z" /><path d="m9 12 2 2 4-4" /></>)
 export const CheckIcon = stroke(<path d="m5 12 5 5L20 7" />, 3)

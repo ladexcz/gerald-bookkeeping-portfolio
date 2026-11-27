@@ -1,14 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LINKEDIN_URL, MY_EMAIL, NAV_LINKS, ONLINEJOBS_URL } from '../data'
 import { ripple } from '../hooks/effects'
-import { ArrowRightIcon, BriefcaseIcon, ClockIcon, LinkedInIcon, MailIcon, MenuIcon, PinIcon } from './Icons'
+import { ArrowRightIcon, BriefcaseIcon, ClockIcon, CloseIcon, LinkedInIcon, MailIcon, MenuIcon, PinIcon } from './Icons'
 
 export function Logo() {
   return (
     <a href="#home" className="logo">
       <div className="logo-mark"><span></span><span></span><span></span><span></span></div>
       <div>
-        {/* EDIT: you can add your last name here */}
         <div className="logo-name">Gerald</div>
         <div className="logo-tag">Bookkeeper VA | QuickBooks Online</div>
       </div>
@@ -35,10 +34,10 @@ export function TopBar() {
           </span>
         </div>
         <div className="topbar-social">
-          <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <LinkedInIcon />
           </a>
-          <a href={ONLINEJOBS_URL} target="_blank" rel="noopener" aria-label="OnlineJobs.ph profile">
+          <a href={ONLINEJOBS_URL} target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile">
             <BriefcaseIcon />
           </a>
         </div>
@@ -49,18 +48,49 @@ export function TopBar() {
 
 export function Nav({ active, scrolled }: { active: string; scrolled: boolean }) {
   const [open, setOpen] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    const desktopQuery = window.matchMedia('(min-width: 861px)')
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    desktopQuery.addEventListener('change', handleDesktopChange)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+      desktopQuery.removeEventListener('change', handleDesktopChange)
+    }
+  }, [open])
 
   return (
-    <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
+    <header ref={navRef} className={`nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="container">
         <Logo />
 
-        <nav className={`menu ${open ? 'open' : ''}`} id="menu">
+        <nav className={`menu ${open ? 'open' : ''}`} id="menu" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className={link.href === `#${active}` ? 'active' : undefined}
+              aria-current={link.href === `#${active}` ? 'location' : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -73,8 +103,17 @@ export function Nav({ active, scrolled }: { active: string; scrolled: boolean })
           <ArrowRightIcon />
         </a>
 
-        <button className="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <MenuIcon />
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className="menu-toggle"
+          id="menuToggle"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-controls="menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <CloseIcon aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
         </button>
       </div>
     </header>

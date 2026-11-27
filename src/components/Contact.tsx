@@ -35,6 +35,11 @@ export function CtaBand() {
 }
 
 /* ===================== CONTACT ===================== */
+// Shows the LinkedIn URL without "https://www." (falls back to a label while the URL is still a placeholder).
+const LINKEDIN_LABEL = LINKEDIN_URL.startsWith('http')
+  ? LINKEDIN_URL.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  : 'LinkedIn profile'
+
 interface FormState {
   name: string
   email: string
@@ -57,9 +62,16 @@ export function Contact() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const subject = 'Bookkeeping Inquiry: ' + form.service
-    const body =
-      'Name: ' + form.name + '\nEmail: ' + form.email + '\nBusiness: ' + form.business + '\nService: ' + form.service + '\n\n' + form.message
-    window.location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+    // mailto bodies use CRLF line breaks (RFC 6068) so every email app keeps the lines.
+    const body = [
+      'Name: ' + form.name,
+      'Email: ' + form.email,
+      'Business: ' + form.business,
+      'Service: ' + form.service,
+      '',
+      form.message,
+    ].join('\r\n')
+    window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
 
@@ -82,7 +94,7 @@ export function Contact() {
             </div>
             <div className="c-item">
               <div className="c-icon"><LinkedInIcon /></div>
-              <div><small>LinkedIn</small><strong><a href={LINKEDIN_URL} target="_blank" rel="noopener">linkedin.com/in/yourname</a></strong></div>
+              <div><small>LinkedIn</small><strong><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">{LINKEDIN_LABEL}</a></strong></div>
             </div>
             <div className="c-item">
               <div className="c-icon"><ClockIcon /></div>
@@ -104,32 +116,32 @@ export function Contact() {
             <div className="form-row">
               <div className="field">
                 <label htmlFor="name">Your Name</label>
-                <input type="text" id="name" required placeholder="John Smith" value={form.name} onChange={set('name')} />
+                <input type="text" id="name" name="name" autoComplete="name" required placeholder="John Smith" value={form.name} onChange={set('name')} />
               </div>
               <div className="field">
                 <label htmlFor="email">Your Email</label>
-                <input type="email" id="email" required placeholder="john@company.com" value={form.email} onChange={set('email')} />
+                <input type="email" id="email" name="email" autoComplete="email" required placeholder="john@company.com" value={form.email} onChange={set('email')} />
               </div>
             </div>
             <div className="field">
               <label htmlFor="business">Business Name</label>
-              <input type="text" id="business" placeholder="Smith Landscaping LLC" value={form.business} onChange={set('business')} />
+              <input type="text" id="business" name="business" autoComplete="organization" placeholder="Smith Landscaping LLC" value={form.business} onChange={set('business')} />
             </div>
             <div className="field">
               <label htmlFor="service">Service Needed</label>
-              <select id="service" value={form.service} onChange={set('service')}>
+              <select id="service" name="service" value={form.service} onChange={set('service')}>
                 {SERVICE_OPTIONS.map((opt) => <option key={opt}>{opt}</option>)}
               </select>
             </div>
             <div className="field">
               <label htmlFor="message">Message</label>
-              <textarea id="message" required placeholder="Tell me about your business and what you need help with." value={form.message} onChange={set('message')}></textarea>
+              <textarea id="message" name="message" required placeholder="Tell me about your business and what you need help with." value={form.message} onChange={set('message')}></textarea>
             </div>
             <button type="submit" className="btn btn-gold" onClick={ripple}>
               Send Message
               <ArrowRightIcon />
             </button>
-            <p className="form-msg" id="formMsg" style={sent ? { display: 'block' } : undefined}>
+            <p className="form-msg" id="formMsg" role="status" style={sent ? { display: 'block' } : undefined}>
               Your email app is opening. Please press Send to finish.
             </p>
           </form>
@@ -148,8 +160,8 @@ export function Footer() {
           <Logo />
           <p className="footer-about">Accurate, reliable, and organized bookkeeping support for US small businesses using QuickBooks Online.</p>
           <div className="footer-social">
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedInIcon /></a>
-            <a href={ONLINEJOBS_URL} target="_blank" rel="noopener" aria-label="OnlineJobs.ph profile"><BriefcaseIcon /></a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+            <a href={ONLINEJOBS_URL} target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile"><BriefcaseIcon /></a>
             <a href={`mailto:${MY_EMAIL}`} aria-label="Email"><MailIcon /></a>
           </div>
         </div>

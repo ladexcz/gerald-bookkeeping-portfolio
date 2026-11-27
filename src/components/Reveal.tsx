@@ -18,7 +18,7 @@ export function Reveal({ children, delay = 0, className = '', style, render, onT
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? 'visible' : ''} ${className}`.trim()}
+      className={`reveal ${visible ? 'visible' : ''} ${settled ? 'settled' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
       style={merged}
       onTransitionEnd={(e) => {
         if (visible && e.target === e.currentTarget && e.propertyName === 'opacity') setSettled(true)

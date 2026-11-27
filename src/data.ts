@@ -4,22 +4,23 @@ import * as I from './components/Icons'
 type Icon = ComponentType<SVGProps<SVGSVGElement>>
 
 // EDIT: your email address (used by the contact form and email links)
-export const MY_EMAIL = 'youremail@example.com'
+export const MY_EMAIL = 'geraldcahanza1@gmail.com'
 // EDIT: replace # with your LinkedIn and OnlineJobs.ph profile links
-export const LINKEDIN_URL = '#'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/geraldcahanza'
 export const ONLINEJOBS_URL = '#'
 
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About Me' },
   { href: '#services', label: 'Services' },
+  { href: '#about', label: 'About Me' },
   { href: '#skills', label: 'Skills' },
   { href: '#portfolio', label: 'Portfolio' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ] as const
 
-export const SECTION_IDS = ['home', 'services', 'about', 'skills', 'portfolio', 'experience', 'contact']
+// Section ids in page order, used to highlight the current nav link while scrolling.
+export const SECTION_IDS: string[] = NAV_LINKS.map((l) => l.href.slice(1))
 
 export interface HeroFeature { icon: Icon; title: string; text: string }
 export const HERO_FEATURES: HeroFeature[] = [
@@ -79,7 +80,7 @@ export const SERVICES: Service[] = [
 export interface Stat { icon: Icon; value: string; label: string }
 export const STATS: Stat[] = [
   { icon: I.MedalIcon, value: '5+', label: 'Years of Bookkeeping Experience' },
-  { icon: I.CashIcon, value: '₱1M+', label: 'Receipts and Disbursements Recorded' },
+  { icon: I.CashIcon, value: '₱1M+', label: 'Yearly Receipts and Disbursements Recorded' },
   { icon: I.CapIcon, value: 'Cum Laude', label: 'MSU-IIT Graduate' },
   { icon: I.ShieldCheckThinIcon, value: 'QBO', label: 'Masterclass Certified (Sync2VA)' },
 ]
@@ -136,24 +137,24 @@ export const JOBS: Job[] = [
     ],
   },
   {
+    date: 'Jul 2024 to Aug 2026',
+    title: 'Software Engineer and QA Tester',
+    org: 'Lunar Growth Management Solutions | Remote',
+    items: ['Tested software and found errors before release', 'Worked remotely with a team using online tools'],
+    value: 'a QA mindset for catching duplicates, wrong categories, and reconciliation errors.',
+  },
+  {
     date: 'Aug 2017 to Dec 2023',
     title: 'SK Treasurer',
     org: 'Sangguniang Kabataan, Barangay Puga-an, Iligan City',
     items: [
-      'Recorded over ₱1M in receipts and disbursements',
+      'Recorded over ₱1M in receipts and disbursements every year for 5+ years',
       'Prepared disbursement vouchers, checks, and purchase requests',
       'Handled bank deposits and withdrawals and checked bank statements',
       'Prepared liquidation reports, financial reports, and the yearly budget',
       'Supported Commission on Audit (COA) audits; kept records in Excel',
     ],
     value: 'real experience with cash records, bank checking, documentation, and audit-ready files.',
-  },
-  {
-    date: 'Jul 2024 to Aug 2026',
-    title: 'Software Engineer and QA Tester',
-    org: 'Lunar Growth Management Solutions | Remote',
-    items: ['Tested software and found errors before release', 'Worked remotely with a team using online tools'],
-    value: 'a QA mindset for catching duplicates, wrong categories, and reconciliation errors.',
   },
 ]
 
