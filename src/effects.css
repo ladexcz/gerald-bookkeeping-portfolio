@@ -1,0 +1,194 @@
+/* =========================================================
+   EFFECTS
+   Layered on top of index.css (the original styles, unchanged).
+   Everything here is motion/polish only; no layout or content changes.
+   All of it is switched off for visitors who prefer reduced motion.
+   ========================================================= */
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  background: linear-gradient(90deg, var(--gold), #f0c97a, var(--gold-dark));
+  transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Sticky nav gains a shadow once you scroll ---------- */
+header.nav { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+header.nav.scrolled { box-shadow: 0 8px 24px rgba(15, 31, 61, 0.08); background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(160%) blur(8px); }
+
+/* Logo bars "chart" bounce on hover */
+.logo:hover .logo-mark span { animation: bar-bounce 0.6s ease; }
+.logo:hover .logo-mark span:nth-child(2) { animation-delay: 0.06s; }
+.logo:hover .logo-mark span:nth-child(3) { animation-delay: 0.12s; }
+.logo:hover .logo-mark span:nth-child(4) { animation-delay: 0.18s; }
+@keyframes bar-bounce { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(0.4); } }
+.logo-mark span { transform-origin: bottom; }
+
+/* Menu underline slides in instead of popping */
+.menu a { position: relative; }
+@media (min-width: 861px) {
+  .menu a { border-bottom-color: transparent !important; }
+  .menu a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+  }
+  .menu a:hover::after, .menu a.active::after { transform: scaleX(1); }
+}
+
+/* ---------- Hero ---------- */
+.hero::before { animation: ledger-drift 30s linear infinite; }
+@keyframes ledger-drift { to { background-position: 40px 40px, 40px 40px; } }
+
+.hero-glow {
+  position: absolute; width: 520px; height: 520px; right: -120px; top: -160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.22), transparent 65%);
+  filter: blur(10px); pointer-events: none; animation: glow-float 12s ease-in-out infinite alternate;
+}
+@keyframes glow-float { to { transform: translate(-140px, 120px) scale(1.15); } }
+
+/* Hero copy enters on load, staggered */
+.hero-copy > * { opacity: 0; animation: rise-in 0.8s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.15s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.28s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.4s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.52s; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Gold shimmer on the highlighted headline words */
+.hero h1 em {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #f7dca3 50%, var(--gold) 60%, var(--gold) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 5s ease-in-out 1.2s infinite;
+}
+@keyframes shimmer { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+
+.hero-feature .icon-circle { transition: background-color 0.3s, color 0.3s, transform 0.3s; }
+.hero-feature:hover .icon-circle { background: var(--gold); color: var(--navy); transform: rotate(-8deg) scale(1.08); }
+
+/* Snapshot card: slides in, then gently floats */
+.snapshot { opacity: 0; animation: card-in 0.9s cubic-bezier(.2,.7,.2,1) 0.3s forwards, card-float 6s ease-in-out 1.4s infinite; }
+@keyframes card-in { from { opacity: 0; transform: translateY(30px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Checklist rows tick off one by one */
+.check-row { opacity: 0; animation: row-in 0.5s ease forwards; }
+@keyframes row-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.check-row .tick { animation: tick-pop 0.45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: inherit; }
+@keyframes tick-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.snapshot-total, .snapshot-note { opacity: 0; animation: rise-in 0.6s ease 1.6s forwards; }
+
+/* ---------- Buttons: ripple + shine sweep ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn .ripple {
+  position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45);
+  transform: scale(0); animation: ripple 0.6s ease-out forwards; pointer-events: none; z-index: -1;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+.btn-gold::after {
+  content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; z-index: -1;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); transition: left 0.6s ease; pointer-events: none;
+}
+.btn-gold:hover::after { left: 125%; }
+.btn:hover svg { transform: translateX(3px); }
+.btn svg { transition: transform 0.25s; }
+.link-gold svg { transition: transform 0.25s; }
+.link-gold:hover svg { transform: translateX(4px); }
+
+/* ---------- Reveal: slightly softer easing ---------- */
+.reveal { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+
+/* ---------- Cards: 3D tilt + cursor spotlight ---------- */
+.tilt { position: relative; transform-style: preserve-3d; --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; }
+.tilt.visible { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: opacity 0.7s ease, transform 0.25s ease, box-shadow 0.25s, border-color 0.25s; }
+.tilt.visible:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px); }
+.tilt::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(212, 162, 76, 0.14), transparent 60%);
+}
+.tilt:hover::after { opacity: 1; }
+
+.service-icon { transition: background-color 0.3s, color 0.3s, transform 0.4s cubic-bezier(.3,1.5,.5,1); }
+.service-card:hover .service-icon { background: var(--gold); color: var(--white); transform: rotate(-8deg) scale(1.08); }
+.service-card li::before { transition: transform 0.25s; }
+.service-card:hover li::before { transform: scale(1.3); }
+
+.work-img img { transition: transform 0.6s ease; }
+.work-card:hover .work-img img { transform: scale(1.05); }
+
+/* ---------- About & stats ---------- */
+.about-card .initials { animation: ring-pulse 3s ease-in-out infinite; }
+@keyframes ring-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.35); } 50% { box-shadow: 0 0 0 14px rgba(212, 162, 76, 0); } }
+.stat { transition: background-color 0.3s; }
+.stat svg { transition: transform 0.4s cubic-bezier(.3,1.5,.5,1); }
+.stat:hover { background: var(--gold-soft); }
+.stat:hover svg { transform: scale(1.12) rotate(-6deg); }
+.stat strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- Skills ---------- */
+.bar div { position: relative; transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+.bar div::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%); animation: bar-shine 2.8s ease-in-out 1.6s infinite;
+}
+@keyframes bar-shine { 60%, 100% { transform: translateX(100%); } }
+.tag { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.tag:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 31, 61, 0.08); border-color: var(--gold); }
+
+/* ---------- Experience ---------- */
+.t-item { transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s; }
+.t-item:hover { box-shadow: var(--shadow); }
+.t-item.visible::before { animation: dot-pulse 2.4s ease-out 0.4s infinite; }
+@keyframes dot-pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.5); } 70%, 100% { box-shadow: 0 0 0 10px rgba(212, 162, 76, 0); } }
+.cred { transition: padding-left 0.25s; }
+.cred:hover { padding-left: 6px; }
+
+/* ---------- Process ---------- */
+.step { transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s, box-shadow 0.3s; }
+.step:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.step-num { transition: transform 0.4s cubic-bezier(.3,1.5,.5,1); display: inline-block; }
+.step:hover .step-num { transform: scale(1.12) translateX(4px); }
+
+/* ---------- Tools ---------- */
+.tool { transition: color 0.25s, transform 0.25s; }
+.tool svg { transition: color 0.25s; }
+.tool:hover { color: var(--navy); transform: translateY(-2px); }
+.tool:hover svg { color: var(--gold); }
+
+/* ---------- CTA ---------- */
+.cta-icon { position: relative; }
+.cta-icon::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold);
+  animation: cta-ring 2.4s ease-out infinite;
+}
+@keyframes cta-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.5); opacity: 0; } }
+
+/* ---------- Contact ---------- */
+.c-icon { transition: background-color 0.3s, color 0.3s, transform 0.3s; }
+.c-item:hover .c-icon { background: var(--gold); color: var(--white); transform: scale(1.08); }
+.field input, .field select, .field textarea { transition: border-color 0.2s, box-shadow 0.2s; }
+.form-msg { animation: rise-in 0.4s ease; }
+
+/* ---------- Footer ---------- */
+footer ul li a { transition: color 0.2s, padding-left 0.2s; }
+footer ul li a:hover { padding-left: 4px; }
+.footer-social a { transition: background-color 0.2s, transform 0.2s; }
+.footer-social a:hover { transform: translateY(-3px); }
+
+/* ---------- Back-to-top with scroll-progress ring ---------- */
+.to-top { transform: translateY(12px); }
+.to-top.show { transform: none; }
+.to-top:hover { background: var(--gold-dark); }
+.to-top-ring { position: absolute; inset: -2px; width: 48px !important; height: 48px !important; transform: rotate(-90deg); }
+.to-top-ring circle { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-dasharray: 100; stroke-linecap: round; opacity: 0.55; }
+
+/* ---------- Reduced motion: turn all of it off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  html { scroll-behavior: auto; }
+  .hero-copy > *, .snapshot, .check-row, .snapshot-total, .snapshot-note { opacity: 1; }
+  .tilt.visible, .tilt.visible:hover { transform: none; }
+}
