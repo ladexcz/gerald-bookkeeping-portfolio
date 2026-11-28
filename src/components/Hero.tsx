@@ -11,7 +11,7 @@ export function Hero() {
           <div className="eyebrow">Accurate Books. Confident Decisions.</div>
           <h1>Bookkeeping Support That Keeps Your <em>Numbers Clear.</em></h1>
           <p className="lead">
-            I am a Bookkeeper Virtual Assistant trained in QuickBooks Online. I help US small businesses keep clean, reconciled, and up-to-date books so owners can focus on growing their business.
+            I am a Bookkeeper Virtual Assistant trained in QuickBooks Online. I help businesses, startups, and accounting firms keep clean, reconciled, and up-to-date books so they can make confident decisions.
           </p>
           <div className="hero-buttons">
             <a href="#contact" className="btn btn-gold" onClick={ripple}>
