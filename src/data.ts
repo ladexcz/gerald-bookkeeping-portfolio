@@ -133,7 +133,7 @@ export const JOBS: Job[] = [
     items: [
       'Completed the Sync2VA QuickBooks Online Masterclass and Career Accelerator Program',
       'Practiced full bookkeeping cycles in QBO: setup, daily transactions, AP/AR, reconciliation, and reports',
-      'Ready to support US small businesses full-time during EST hours',
+      'Ready to support businesses, startups, and accounting firms full-time during EST hours',
     ],
   },
   {

@@ -22,7 +22,7 @@ export function Services() {
     <section className="services" id="services">
       <div className="container">
         <Reveal className="services-top">
-          <SectionHeading eyebrow="What I Do" title="Bookkeeping Services for Small Businesses" />
+          <SectionHeading eyebrow="What I Do" title="Bookkeeping Services for Growing Businesses" />
           <div>
             <p>From daily transaction recording to month-end reports, I keep your QuickBooks Online file clean, accurate, and ready for your CPA at tax time.</p>
             <a href="#contact" className="link-gold">Let us talk about your needs
@@ -77,7 +77,7 @@ export function About() {
             <div className="eyebrow" style={{ marginBottom: 8 }}>About Me</div>
             <h3>More Than Just Data Entry</h3>
             <p>I am Gerald, a Bookkeeper VA from the Philippines. For over 5 years, I handled the funds of a local government youth council as SK Treasurer, recording receipts and disbursements, preparing financial reports, and supporting COA audits.</p>
-            <p>Today, I bring that same care and accuracy to US small businesses using QuickBooks Online.</p>
+            <p>Today, I bring that same care and accuracy to businesses, startups, and accounting firms using QuickBooks Online.</p>
             <a href="#experience" className="btn btn-gold" onClick={ripple}>
               View My Experience
               <ArrowRightIcon />

@@ -86,7 +86,7 @@ export function Contact() {
 
         <div className="contact-grid">
           <Reveal className="contact-info">
-            <p>Looking for a reliable bookkeeper for your small business? Send me a message and I will reply within 24 hours.</p>
+            <p>Looking for a reliable bookkeeper for your business, startup, or accounting firm? Send me a message and I will reply within 24 hours.</p>
 
             <div className="c-item">
               <div className="c-icon"><MailIcon /></div>
@@ -158,7 +158,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <Logo />
-          <p className="footer-about">Accurate, reliable, and organized bookkeeping support for US small businesses using QuickBooks Online.</p>
+          <p className="footer-about">Accurate, reliable, and organized bookkeeping support for businesses, startups, and accounting firms using QuickBooks Online.</p>
           <div className="footer-social">
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
             <a href={ONLINEJOBS_URL} target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile"><BriefcaseIcon /></a>
