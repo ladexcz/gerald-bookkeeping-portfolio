@@ -58,11 +58,10 @@ export function Contact() {
   const set = (key: keyof FormState) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [key]: e.target.value }))
 
-  // Opens the visitor's email app with the message filled in. No server is needed.
+  // Opens a Gmail compose window in a new tab with the message filled in. No server is needed.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const subject = 'Bookkeeping Inquiry: ' + form.service
-    // mailto bodies use CRLF line breaks (RFC 6068) so every email app keeps the lines.
     const body = [
       'Name: ' + form.name,
       'Email: ' + form.email,
@@ -71,7 +70,15 @@ export function Contact() {
       '',
       form.message,
     ].join('\r\n')
-    window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const gmailUrl =
+      'https://mail.google.com/mail/?view=cm&fs=1' +
+      `&to=${encodeURIComponent(MY_EMAIL)}` +
+      `&su=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`
+    const tab = window.open(gmailUrl, '_blank')
+    if (tab) tab.opener = null
+    // If a popup blocker stopped the new tab, open Gmail in this tab instead.
+    else window.location.href = gmailUrl
     setSent(true)
   }
 
@@ -142,7 +149,7 @@ export function Contact() {
               <ArrowRightIcon />
             </button>
             <p className="form-msg" id="formMsg" role="status" style={sent ? { display: 'block' } : undefined}>
-              Your email app is opening. Please press Send to finish.
+              Gmail is opening in a new tab. Please press Send to finish.
             </p>
           </form>
         </div>
