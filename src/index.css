@@ -297,33 +297,89 @@ footer ul li a:hover { color: var(--gold); }
    15. RESPONSIVE (TABLET AND MOBILE)
    ========================================================= */
 @media (max-width: 1024px) {
-  .hero .container { grid-template-columns: 1fr; }
-  .snapshot { margin: 0; }
+  /* Hero keeps two columns here, so the text column is narrower */
+  .hero .container { gap: 36px; padding-top: 64px; padding-bottom: 64px; }
+  .hero h1 { font-size: 44px; }
+  .hero-features { grid-template-columns: 1fr; gap: 14px; }
   .service-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid, .skills-grid, .exp-grid, .contact-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
+  /* Below this width the seven menu links no longer fit on one line, so use the menu button */
   .menu-toggle { display: block; }
-  .nav-cta { display: none; }
-  .menu { position: absolute; top: 78px; left: 0; right: 0; background: var(--white); flex-direction: column; gap: 0; padding: 10px 24px 20px; border-bottom: 1px solid var(--line); display: none; }
+  .nav-cta { margin-left: auto; margin-right: 18px; }
+  .menu { position: absolute; top: 78px; left: 0; right: 0; background: var(--white); flex-direction: column; gap: 0; padding: 10px 24px 20px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(15, 31, 61, 0.08); display: none; }
   .menu.open { display: flex; }
   .menu a { width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .menu a:hover, .menu a.active { border-bottom-color: var(--line); }
+}
+@media (max-width: 900px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero p.lead { max-width: 620px; }
+  .hero-features { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .snapshot { margin: 0 auto; max-width: 480px; }
+}
+@media (max-width: 860px) {
   .services-top, .portfolio-top, .process-top { grid-template-columns: 1fr; gap: 16px; }
   .hero h1 { font-size: 40px; }
   .section-title { font-size: 31px; }
-  .hero-features { grid-template-columns: 1fr; }
-  .about-card { grid-template-columns: 1fr; }
-  .about-photo { min-height: 240px; }
   .topbar-info span.hide-sm { display: none; }
+  .services, .skills, .portfolio, .experience, .process, .contact { padding: 70px 0; }
+  .about { padding-bottom: 70px; }
 }
 @media (max-width: 600px) {
+  /* Top bar: one tidy line with the email on the left and the social icons on the right.
+     The location is still shown in the Contact section and the footer. */
+  .topbar { font-size: 12px; }
+  .topbar .container { padding-top: 9px; padding-bottom: 9px; flex-wrap: nowrap; }
+  .topbar-info { flex-wrap: nowrap; min-width: 0; }
+  .topbar-info span.hide-xs { display: none; }
+  .topbar-info span { min-width: 0; white-space: nowrap; }
+  .topbar-info a { overflow: hidden; text-overflow: ellipsis; }
+  .topbar-social { flex-shrink: 0; }
+
+  /* Hire Me is in the hero and the menu; hide it here so the logo has room */
+  .nav-cta { display: none; }
+
   .service-grid, .portfolio-grid, .process-grid, .footer-grid, .form-row { grid-template-columns: 1fr; }
+  .hero-features { grid-template-columns: 1fr; gap: 16px; }
+  .about-card { grid-template-columns: 1fr; }
+  .about-photo { min-height: 280px; }
+  .about-photo img { object-position: center 20%; }
+  .about-text { padding: 28px 22px; }
   .stats { grid-template-columns: 1fr; }
-  .stat { border-right: none !important; border-bottom: 1px solid var(--line); }
+  .stat { border-right: none !important; border-bottom: 1px solid var(--line); padding: 22px 8px; }
+
+  .services, .skills, .portfolio, .experience, .process, .contact { padding: 56px 0; }
+  .about { padding-bottom: 56px; }
+  .hero .container { padding-top: 48px; padding-bottom: 56px; gap: 40px; }
   .hero h1 { font-size: 34px; }
+  .section-title { font-size: 28px; }
+  .services-top, .portfolio-top, .process-top { margin-bottom: 32px; }
+
+  /* Full-width buttons are easier to tap with a thumb */
+  .hero-buttons { margin-bottom: 36px; }
+  .hero-buttons .btn, .cta-buttons .btn, .contact-form .btn { width: 100%; justify-content: center; }
+  .cta-buttons { width: 100%; }
   .cta-left { flex-direction: column; align-items: flex-start; }
-  form.contact-form { padding: 24px; }
+
+  .skill-top { gap: 16px; }
+  .skill-top span:last-child { text-align: right; font-size: 12px; }
+  .timeline { padding-left: 24px; }
+  .t-item { padding: 20px 18px; }
+  .t-item::before { left: -24px; }
+  .cred-card { padding: 24px 20px; }
+
+  form.contact-form { padding: 22px 18px; }
+  /* 16px stops iPhones from zooming in when a field is tapped */
+  .field input, .field select, .field textarea { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .container { padding: 0 16px; }
+  .logo-name { font-size: 22px; }
+  .logo-tag { font-size: 8.5px; letter-spacing: 0.6px; }
+  .hero h1 { font-size: 30px; }
+  .menu { padding-left: 16px; padding-right: 16px; }
 }

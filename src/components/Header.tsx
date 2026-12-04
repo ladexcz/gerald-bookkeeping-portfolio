@@ -20,7 +20,7 @@ export function TopBar() {
     <div className="topbar">
       <div className="container">
         <div className="topbar-info">
-          <span>
+          <span className="hide-xs">
             <PinIcon />
             Iligan City, Philippines (Remote)
           </span>
@@ -63,7 +63,7 @@ export function Nav({ active, scrolled }: { active: string; scrolled: boolean })
         menuButtonRef.current?.focus()
       }
     }
-    const desktopQuery = window.matchMedia('(min-width: 861px)')
+    const desktopQuery = window.matchMedia('(min-width: 1101px)')
     const handleDesktopChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false)
     }
