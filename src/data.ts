@@ -5,6 +5,9 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>
 
 // EDIT: your email address (used by the contact form and email links)
 export const MY_EMAIL = 'geraldcahanza1@gmail.com'
+// EDIT: your phone number. MY_PHONE is what visitors see; MY_PHONE_LINK is used for tap-to-call (no spaces).
+export const MY_PHONE = '+63 930 591 7451'
+export const MY_PHONE_LINK = '+639305917451'
 // EDIT: replace # with your LinkedIn and OnlineJobs.ph profile links
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/geraldcahanza'
 export const ONLINEJOBS_URL = '#'

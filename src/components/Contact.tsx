@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { FOOTER_SERVICES, LINKEDIN_URL, MY_EMAIL, NAV_LINKS, ONLINEJOBS_URL, SERVICE_OPTIONS } from '../data'
+import { FOOTER_SERVICES, LINKEDIN_URL, MY_EMAIL, MY_PHONE, MY_PHONE_LINK, NAV_LINKS, ONLINEJOBS_URL, SERVICE_OPTIONS } from '../data'
 import { ripple, useReveal } from '../hooks/effects'
-import { ArrowRightIcon, BriefcaseIcon, CalendarIcon, ClockIcon, LinkedInIcon, MailIcon, PinIcon } from './Icons'
+import { ArrowRightIcon, BriefcaseIcon, CalendarIcon, ClockIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon } from './Icons'
 import { Logo } from './Header'
 import { Reveal } from './Reveal'
 
@@ -100,6 +100,10 @@ export function Contact() {
               <div><small>Email</small><strong><a href={`mailto:${MY_EMAIL}`}>{MY_EMAIL}</a></strong></div>
             </div>
             <div className="c-item">
+              <div className="c-icon"><PhoneIcon /></div>
+              <div><small>Phone</small><strong><a href={`tel:${MY_PHONE_LINK}`}>{MY_PHONE}</a></strong></div>
+            </div>
+            <div className="c-item">
               <div className="c-icon"><LinkedInIcon /></div>
               <div><small>LinkedIn</small><strong><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">{LINKEDIN_LABEL}</a></strong></div>
             </div>
@@ -196,6 +200,7 @@ export function Footer() {
           <ul className="f-contact">
             <li><PinIcon />Iligan City, Philippines (Remote)</li>
             <li><MailIcon /><a href={`mailto:${MY_EMAIL}`}>{MY_EMAIL}</a></li>
+            <li><PhoneIcon /><a href={`tel:${MY_PHONE_LINK}`}>{MY_PHONE}</a></li>
             <li><ClockIcon />Mon to Fri, US EST hours</li>
           </ul>
         </div>

@@ -13,7 +13,8 @@ function stroke(children: ReactNode, strokeWidth = 2) {
 
 export const PinIcon = stroke(<><path d="M12 22s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z" /><circle cx="12" cy="9" r="3" /></>)
 export const ClockIcon = stroke(<><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>)
-export const MailIcon = stroke(<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></>)
+export const PhoneIcon = stroke(<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />)
+export const MailIcon =stroke(<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></>)
 export const BriefcaseIcon = stroke(<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>)
 export const ArrowRightIcon = stroke(<path d="M5 12h14M13 5l7 7-7 7" />, 2.5)
 export const CircleChevronIcon = stroke(<><circle cx="12" cy="12" r="10" /><path d="m10 8 4 4-4 4" /></>)
